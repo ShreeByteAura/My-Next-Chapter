@@ -21,6 +21,37 @@ DB_NAME = "career_companion.db"
 
 connection = sqlite3.connect(DB_NAME)
 cursor = connection.cursor()
+# CREATE DATABASE TABLES
+
+cursor.execute("""
+   CREATE TABLE IF NOT EXISTS applications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company TEXT NOT NULL,
+    role TEXT NOT NULL,
+    status TEXT NOT NULL
+)
+""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS skills (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    skill_name TEXT NOT NULL UNIQUE,
+    current_level INTEGER,
+    target_level INTEGER
+)
+""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS learning (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    topic TEXT NOT NULL,
+    activity TEXT NOT NULL,
+    duration INTEGER,
+    activity_date TEXT
+)
+""")
+
+connection.commit()
 
 
 # ==========================================
