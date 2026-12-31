@@ -467,6 +467,9 @@ elif page == "Skills Tracker":
 
     # UPDATE SKILL
 
+    if st.session_state.get("skill_update_success"):
+        st.success("Skill updated successfully!")
+    st.session_state["skill_update_success"] = False
     with tab3:
 
         skills = get_skill_records()
@@ -513,7 +516,8 @@ elif page == "Skills Tracker":
                     """, (new_level, skill_id))
 
                     connection.commit()
-                    st.success("Skill updated successfully!")
+                    st.session_state["skill_update_success"] = True
+                    st.rerun()
                     
 
         else:
