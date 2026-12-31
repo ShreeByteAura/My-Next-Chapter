@@ -609,7 +609,9 @@ elif page == "Learning Tracker":
             st.info("No learning activities found.")
 
     # UPDATE / DELETE
-
+    if st.session_state.get("learning_update_success"):
+        st.success("Learning activity updated successfully!")
+    st.session_state["learning_update_success"] = False
     with tab3:
 
         records = get_learning_records()
@@ -678,7 +680,9 @@ elif page == "Learning Tracker":
                         ))
 
                         connection.commit()
-                        st.success("Learning activity updated!")
+                        st.session_state["learning_update_success"] = True
+                        st.rerun()
+                        
                         
 
             with st.form("delete_learning_form"):
