@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Database - keep personal data private
+*.db
+*.sqlite3
+
+# Secrets
+.streamlit/secrets.toml
+.env
+
+# System files
+.DS_Store
+Thumbs.db
