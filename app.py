@@ -684,7 +684,9 @@ elif page == "Learning Tracker":
                         st.rerun()
                         
                         
-
+            if st.session_state.get("learning_delete_success"):
+                st.success("Learning activity deleted successfully!")
+            st.session_state["learning_delete_success"] = False
             with st.form("delete_learning_form"):
 
                 confirm = st.checkbox(
@@ -703,7 +705,9 @@ elif page == "Learning Tracker":
                         """, (activity_id,))
 
                         connection.commit()
-                        st.success("Learning activity deleted!")
+                        st.session_state["learning_delete_success"] = True
+                        st.rerun()
+                        
                         
 
                     else:
