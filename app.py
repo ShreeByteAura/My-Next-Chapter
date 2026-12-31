@@ -335,7 +335,7 @@ elif page == "Internship Manager":
 
                     connection.commit()
                     st.success("Application updated!")
-                    
+                    st.rerun()
 
             with st.form("delete_application_form"):
 
