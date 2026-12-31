@@ -287,6 +287,9 @@ elif page == "Internship Manager":
 
     # UPDATE / DELETE
 
+    if st.session_state.get("update_success"):
+    st.success("Application updated successfully!")
+    st.session_state["update_success"] = False
     with tab3:
 
         records = get_application_records()
@@ -334,7 +337,7 @@ elif page == "Internship Manager":
                     """, (new_status, app_id))
 
                     connection.commit()
-                    st.success("Application updated!")
+                    st.session_state["update_success"] = True
                     st.rerun()
 
             with st.form("delete_application_form"):
