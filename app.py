@@ -288,7 +288,7 @@ elif page == "Internship Manager":
     # UPDATE / DELETE
 
     if st.session_state.get("update_success"):
-    st.success("Application updated successfully!")
+         st.success("Application updated successfully!")
     st.session_state["update_success"] = False
     with tab3:
 
